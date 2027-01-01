@@ -184,8 +184,10 @@
 				</article>
 			</div>
 			<p class="credit">
-				The structure and the spec format are Adam Bien's: Boundary-Control-Entity, and
-				<a href="https://sbce.space" target="_blank" rel="noopener">SBCE</a>, its spec-driven form. The requirements
+				The structure, the briefs and the spec format are adapted from Adam Bien's
+				<a href="https://airails.dev" target="_blank" rel="noopener">airails</a> and
+				<a href="https://sbce.space" target="_blank" rel="noopener">SBCE</a>; reading old code and reviewing specs, from Simon Martinelli's
+				<a href="https://unifiedprocess.ai" target="_blank" rel="noopener">AI Unified Process</a>. The requirements
 				follow <a href="https://alistairmavin.com/ears/" target="_blank" rel="noopener">EARS</a> by Alistair Mavin.
 			</p>
 		</div>
@@ -220,13 +222,13 @@
 						<p class="get"><b>You get</b>A project that starts, with the architecture tests in place.</p>
 					</li>
 					<li>
-						<div><strong>Describe the system</strong><code>/system-brief</code></div>
+						<div><strong>Describe the system</strong><code>/fullstack4j brief</code></div>
 						<p>An interview, once: what the system is for, who uses it, and which capabilities it needs. You decide where one ends and the next begins.</p>
 						<p class="get"><b>You get</b>A system brief in plain words, in <code>docs/briefs</code>.</p>
 					</li>
 					<li>
-						<div><strong>Describe one capability</strong><code>/capability-brief</code></div>
-						<p>The same for a single capability: who does what, which rules apply, and what can go wrong.</p>
+						<div><strong>Describe one capability</strong><code>/fullstack4j brief ordering</code></div>
+						<p>The same for a single capability: who does what, which rules apply, what can go wrong, and what must hold even then.</p>
 						<p class="get"><b>You get</b>A brief the spec can be written from.</p>
 					</li>
 					<li>
@@ -236,7 +238,7 @@
 					</li>
 					<li>
 						<div><strong>Agree on the spec</strong><code>/fullstack4j new ordering</code></div>
-						<p>Turns the brief and the sketch into numbered requirements and asks about whatever is still open. It writes no code yet.</p>
+						<p>Turns the brief and the sketch into numbered requirements and asks about whatever is still open. It writes no code yet. Want a second look? <code>/fullstack4j review</code> has a fresh agent check the spec for contradictions and missing cases.</p>
 						<p class="get"><b>You get</b>One page that says what the component promises.</p>
 					</li>
 					<li>
@@ -304,15 +306,13 @@
 
 			<div class="helpers">
 				<div>
-					<h3>One install, and the right skills come along</h3>
+					<h3>One skill for the whole way</h3>
 					<p>
-						With the fullstack4j skill come Adam Bien's <code>bce</code> and <code>java-conventions</code> from
-						<a href="https://airails.dev" target="_blank" rel="noopener">airails</a> for the structure and the code
-						style, and <code>wicket-testkit</code> for the page tests. Your agent uses them by itself.
+						The fullstack4j skill has everything from the interviews to the code style, and brings
+						<code>wicket-testkit</code> for the page tests. Your agent uses them by itself.
 					</p>
 					<p>
-						Add the two brief skills for the interviews, and the skill of the UI library you picked:
-						<code>wicket-oat</code> or <code>shadwick</code>.
+						Add the skill of the UI library you picked: <code>wicket-oat</code> or <code>shadwick</code>.
 					</p>
 					<p>
 						<strong>To update the skills later</strong>, run <code>/plugin</code>, open <b>Marketplaces</b>, choose
@@ -324,10 +324,6 @@
 					<div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">terminal · Claude Code</span><button class="copy" type="button">Copy</button></div>
 					<pre><code>claude plugin marketplace add danielbartl/fullstack4j-skill
 claude plugin install fullstack4j@fullstack4j
-
-<span class="tok-c"># the interviews</span>
-claude plugin install system-brief@fullstack4j
-claude plugin install capability-brief@fullstack4j
 
 <span class="tok-c"># your UI library: shadwick or wicket-oat</span>
 claude plugin install shadwick@fullstack4j</code></pre>
