@@ -71,6 +71,20 @@
 				select(next); next.focus();
 			});
 		});
+		// a link to a panel, such as #p-old, opens its tab
+		function follow() {
+			tabs.forEach(function (tab) {
+				var id = tab.getAttribute("aria-controls");
+				if (location.hash !== "#" + id) return;
+				select(tab);
+				box.scrollIntoView();
+			});
+		}
+		window.addEventListener("hashchange", follow);
+		document.querySelectorAll('a[href^="#p-"]').forEach(function (link) {
+			link.addEventListener("click", function () { if (location.hash === link.hash) follow(); });
+		});
+		follow();
 	});
 
 	// --- copy buttons (copy the visible code of their block) ---

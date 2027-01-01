@@ -40,6 +40,7 @@
 		<nav class="nav-links" aria-label="Main">
 			<a href="#approach">Approach</a>
 			<a href="#workflow">Workflow</a>
+			<a href="#existing">Existing apps</a>
 			<a href="#code">Code</a>
 			<a href="#toolbox">Toolbox</a>
 			<a href="#faq">FAQ</a>
@@ -70,6 +71,7 @@
 					</a>
 					<a class="btn btn-secondary" href="#workflow">See how it works</a>
 				</div>
+				<p class="bring">Have an application already? <a href="#existing">Bring it along, one capability at a time.</a></p>
 				<div class="hero-meta">
 					<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>No JavaScript build</span>
 					<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>MongoDB or PostgreSQL</span>
@@ -256,17 +258,27 @@
 
 				<article class="card track" role="tabpanel" id="p-old" aria-labelledby="t-old" hidden>
 				<div class="track-head">
-					<p>For Spring Boot applications with Spring MVC. You move one capability at a time, and the rest stays as it is.</p>
+					<p>For Spring Boot applications with Spring MVC. Steps 1 to 3 happen once. Steps 4 and 5 repeat for every capability, and the rest stays as it is.</p>
 				</div>
 				<ol class="flow">
+					<li>
+						<div><strong>Recover what it does</strong><code>/fullstack4j recover</code></div>
+						<p>Reads the whole application once, tries out what the code leaves open, and writes the briefs. It changes no code, so you can start here before you decide to move.</p>
+						<p class="get"><b>You get</b>A system brief, a brief for each capability, and a list of open questions.</p>
+					</li>
+					<li>
+						<div><strong>Answer the questions</strong></div>
+						<p>Code shows what a system does, not what it should do. You say what is a rule and what is an accident, confirm the briefs, and choose which capability moves first.</p>
+						<p class="get"><b>You get</b>Briefs you agree with.</p>
+					</li>
 					<li>
 						<div><strong>Bring in the stack</strong></div>
 						<p>Move the application to Java 25 and Spring Boot 4.2, then ask your agent to add the fullstack4j starters. Wicket runs next to your Spring MVC controllers, so the application keeps working while you move.</p>
 						<p class="get"><b>You get</b>Old and new code in one application.</p>
 					</li>
 					<li>
-						<div><strong>Write down what it does today</strong><code>/fullstack4j new ordering</code></div>
-						<p>Pick one capability. The skill reads what the old code does, asks which of it is still wanted, and writes the spec. You decide what to keep and what to drop.</p>
+						<div><strong>Agree on the spec</strong><code>/fullstack4j new ordering</code></div>
+						<p>Turns the brief of one capability and your answers into numbered requirements. It writes no code yet.</p>
 						<p class="get"><b>You get</b>The rules that were hidden in the code, numbered.</p>
 					</li>
 					<li>
@@ -276,12 +288,13 @@
 					</li>
 					<li>
 						<div><strong>Take the next one</strong><code>/fullstack4j doc</code></div>
-						<p>Repeat steps 2 and 3, one capability at a time, whenever there is a reason to touch one. The system document shows what has a spec and what doesn't yet.</p>
+						<p>Repeat steps 4 and 5, one capability at a time, whenever there is a reason to touch one. The system document shows what has a spec and what doesn't yet.</p>
 						<p class="get"><b>You get</b>Progress you can show, without a big bang.</p>
 					</li>
 				</ol>
 				<p class="track-note">
-					<strong>Already on fullstack4j 0.7?</strong> The
+					<strong>Only one small capability?</strong> Skip steps 1 and 2: <code>/fullstack4j new</code> reads its
+					old code too. <strong>Already on fullstack4j 0.7?</strong> The
 					<a href="https://github.com/danielbartl/fullstack4j-spring-boot-starter#moving-from-07" target="_blank" rel="noopener">starter's README</a>
 					lists what changes. <strong>Something older or quite different?</strong>
 					That is a project of its own, and one <a href="work-with-us.html">we can help with</a>.
@@ -318,8 +331,54 @@ claude plugin install shadwick@fullstack4j</code></pre>
 		</div>
 	</section>
 
+	<!-- ================= EXISTING APPLICATIONS ================= -->
+	<section class="alt" id="existing">
+		<div class="wrap">
+			<div class="section-head">
+				<span class="kicker">Existing applications</span>
+				<h2>Your old application knows rules nobody wrote down.</h2>
+				<p>
+					<code>/fullstack4j recover</code> reads its code and writes the briefs it never had: its capabilities, its
+					rules, and the questions only you can answer. From there you work as in a new application, one capability
+					at a time, while the old one keeps running.
+				</p>
+			</div>
+
+			<ol class="path">
+				<li><strong>Old code</strong><span>what it does today</span></li>
+				<li><strong>Briefs</strong><span>recovered, not yet confirmed</span></li>
+				<li><strong>Your answers</strong><span>a rule, or an accident?</span></li>
+				<li><strong>Spec</strong><span>numbered requirements</span></li>
+				<li><strong>New component</strong><span>every requirement proved</span></li>
+			</ol>
+
+			<div class="proof">
+				<div>
+					<h3>Tried on the Spring PetClinic</h3>
+					<p>
+						Spring's best-known sample had no written requirements. At the end of the move there were 77, each
+						proved by a test. Reading the code and trying it out brought to light what nobody had asked about:
+					</p>
+					<ul>
+						<li>When two people saved at the same moment, one of the two records could vanish.</li>
+						<li>On PostgreSQL, a search for “Davis” found two owners and “davis” found nobody.</li>
+						<li>A booked visit could not be cancelled. A decision, or just missing? Now it can.</li>
+					</ul>
+					<div class="cta">
+						<a class="btn btn-primary" href="https://danielbartl.github.io/spring-petclinic/" target="_blank" rel="noopener">See before and now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+						<a class="btn btn-secondary" href="#p-old">All the steps</a>
+					</div>
+				</div>
+				<div class="shots">
+					<figure><img src="assets/petclinic-before.webp" width="1120" height="700" loading="lazy" alt="The page of an owner in the original PetClinic, with Thymeleaf and Bootstrap"><figcaption>Before: Spring MVC and Thymeleaf</figcaption></figure>
+					<figure><img src="assets/petclinic-now.webp" width="1120" height="700" loading="lazy" alt="The same owner in the new PetClinic, with Wicket and Shadwick"><figcaption>Now: the same owner, with Wicket and Shadwick</figcaption></figure>
+				</div>
+			</div>
+		</div>
+	</section>
+
 	<!-- ================= CODE ================= -->
-	<section class="alt" id="code">
+	<section id="code">
 		<div class="wrap">
 			<div class="section-head">
 				<span class="kicker">The code</span>
@@ -661,7 +720,7 @@ class OrdersTests {
 	</section>
 
 	<!-- ================= TOOLBOX ================= -->
-	<section id="toolbox">
+	<section class="alt" id="toolbox">
 		<div class="wrap">
 			<div class="section-head">
 				<span class="kicker">The toolbox</span>
@@ -681,7 +740,7 @@ unzip shop.zip &amp;&amp; ./mvnw spring-boot:test-run   <span class="tok-c"># ht
 				<article class="card tool">
 					<span class="label">agent skill</span>
 					<h3>fullstack4j skill</h3>
-					<p>Sketches the screens, writes the spec with you, then the tests and the code. Also moves Spring MVC applications over. For Claude Code and other agents that load skills.</p>
+					<p>Sketches the screens, writes the spec with you, then the tests and the code. Also recovers the briefs of Spring MVC applications and moves them over. For Claude Code and other agents that load skills.</p>
 					<div class="links">
 						<a href="https://github.com/danielbartl/fullstack4j-skill#install" target="_blank" rel="noopener">Install →</a>
 						<a href="https://github.com/danielbartl/fullstack4j-skill/tree/main/example" target="_blank" rel="noopener">Example app</a>
@@ -744,7 +803,7 @@ unzip shop.zip &amp;&amp; ./mvnw spring-boot:test-run   <span class="tok-c"># ht
 	</section>
 
 	<!-- ================= FAQ ================= -->
-	<section class="alt" id="faq">
+	<section id="faq">
 		<div class="wrap">
 			<div class="section-head">
 				<span class="kicker">FAQ</span>
@@ -841,7 +900,7 @@ unzip shop.zip &amp;&amp; ./mvnw spring-boot:test-run   <span class="tok-c"># ht
 	</section>
 
 	<!-- ================= POINTER TO THE OFFERING ================= -->
-	<section class="hire">
+	<section class="alt hire">
 		<div class="wrap">
 			<div>
 				<h2>Want a team that works this way?</h2>
